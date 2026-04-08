@@ -1,0 +1,26 @@
+{
+  "name": "@deskinned/biopsy",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "crawl": "tsx src/crawler.ts",
+    "regression": "tsx src/regression.ts",
+    "diff": "tsx src/differ.ts",
+    "analyze-and-pr": "tsx src/analyzer.ts",
+    "test": "vitest run",
+    "lint": "eslint src/ --ext .ts && prettier --check .",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "@playwright/test": "^1.59.1",
+    "@typescript-eslint/eslint-plugin": "^8.58.1",
+    "@typescript-eslint/parser": "^8.58.1",
+    "eslint": "^10.2.0",
+    "prettier": "^3.8.1",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.2",
+    "vitest": "^4.1.3"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "targets": [
+    {
+      "id": "repo-view",
+      "url": "https://github.com/torvalds/linux",
+      "components": ["RepoHeader", "RepoNav", "FileTree", "Sidebar"],
+      "auth": false
+    },
+    {
+      "id": "directory-listing",
+      "url": "https://github.com/torvalds/linux/tree/master/kernel",
+      "components": ["FileTree", "BreadcrumbNav"],
+      "auth": false
+    },
+    {
+      "id": "file-view",
+      "url": "https://github.com/torvalds/linux/blob/master/README",
+      "components": ["CodeView"],
+      "auth": false
+    },
+    {
+      "id": "pr-conversation",
+      "url": "https://github.com/torvalds/linux/pull/1",
+      "components": ["PRHeader", "PRTabs", "Timeline", "ReviewSidebar"],
+      "auth": false
+    },
+    {
+      "id": "pr-diff",
+      "url": "https://github.com/torvalds/linux/pull/1/files",
+      "components": ["DiffView"],
+      "auth": false
+    },
+    {
+      "id": "issue-list",
+      "url": "https://github.com/torvalds/linux/issues",
+      "components": ["IssueList"],
+      "auth": false
+    },
+    {
+      "id": "issue-detail",
+      "url": "https://github.com/torvalds/linux/issues/1",
+      "components": ["IssueDetail"],
+      "auth": false
+    },
+    {
+      "id": "actions-list",
+      "url": "https://github.com/actions/runner/actions",
+      "components": ["WorkflowList"],
+      "auth": false
+    },
+    {
+      "id": "actions-run",
+      "url": "https://github.com/actions/runner/actions/runs/1",
+      "components": ["RunDetail", "RunLogs"],
+      "auth": false
+    },
+    {
+      "id": "profile",
+      "url": "https://github.com/torvalds",
+      "components": ["ProfileCard", "ContributionGraph", "PinnedRepos"],
+      "auth": false
+    },
+    {
+      "id": "dashboard",
+      "url": "https://github.com",
+      "components": ["AppHeader", "Feed", "DashboardSidebar"],
+      "auth": true
+    },
+    {
+      "id": "notifications",
+      "url": "https://github.com/notifications",
+      "components": ["NotificationList", "NotificationFilters"],
+      "auth": true
+    },
+    {
+      "id": "settings",
+      "url": "https://github.com/settings/profile",
+      "components": ["SettingsNav", "SettingsForm"],
+      "auth": true
+    }
+  ]
+}

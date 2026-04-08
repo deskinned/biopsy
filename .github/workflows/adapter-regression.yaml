@@ -1,0 +1,36 @@
+name: Daily Adapter Regression
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+jobs:
+  regress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install chromium
+
+      - name: Run regression
+        env:
+          GH_REGRESSION_TOKEN: ${{ secrets.GH_REGRESSION_TOKEN }}
+        run: pnpm run regression
+
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: regression-${{ github.run_id }}
+          path: reports/
+
+      - name: Analyze with Gemini + auto-PR (on failure)
+        if: failure()
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GH_TOKEN: ${{ secrets.SKINBANK_PR_TOKEN }}
+        run: pnpm run analyze-and-pr
